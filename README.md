@@ -2,7 +2,7 @@
 
 # zx0ride
 
-**zx0ride** is a compression-only command-line tool for two independent formats: forward **ZX0 v2** and **ZX02**.
+**zx0ride** is a compression-only command-line tool for two independent formats: forward [**ZX0 v2**](https://github.com/einar-saukas/ZX0) and [**ZX02**](https://github.com/dmsc/zx02).
 
 ## Formats and levels
 

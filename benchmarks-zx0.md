@@ -62,6 +62,6 @@
 |---|---:|---:|---:|---:|
 | ZX0 Original Quick 2.2 (-q) | 969,280 | 55.527% | 0.032 | x1.0 |
 | zx0ride **qp** (Quick Packer; single-threaded) | 973,969 | 55.312% | 14.023 | x438.2 |
-| ZX0 Zara HASH3 D140 + cross-class and existing-offset Last reuse | 962,617 | 55.833% | 1.544 | x48.3 |
+| zx0ride **slow** (D2240, single-threaded) | 962,617 | 55.833% | 1.544 | x48.3 |
 
 **Boost** is the encode-rate multiple relative to ZX0 Original 2.2 (`Encode rate / original Encode rate`). It is calculated from the rounded rates displayed in the tables.

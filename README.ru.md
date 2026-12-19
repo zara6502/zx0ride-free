@@ -2,7 +2,7 @@
 
 # zx0ride
 
-**zx0ride** — консольная утилита для сжатия данных в двух независимых форматах: прямом [**ZX0 v2**](https://github.com/einar-saukas/ZX0) и [**ZX02**](https://github.com/dmsc/zx02).
+**zx0ride** — консольная утилита для сжатия данных в двух независимых форматах: прямом [**ZX0 v2**](https://github.com/einar-saukas/ZX0) , [**ZX02**](https://github.com/dmsc/zx02) и [**QP**](https://github.com/spectreob/quick-packer).
 
 ## Форматы и уровни
 
@@ -11,6 +11,7 @@
 | ZX0 | fast | 140 | |
 | ZX0 | balanced | 280 | да |
 | ZX0 | slow | 2 240 | |
+| ZX0 | qp | Quick Packer; лимит 1-65,280 байт; однопоточный | |
 | ZX02 | fast | 1 024 | да |
 | ZX02 | slow | 2 176 | |
 
@@ -24,6 +25,7 @@ ZX0 сохраняет исходный многопоточный поиск с
 zx0ride picture.bin
 zx0ride --method zx0 --level fast picture.bin
 zx0ride --method zx0 --level slow --threads auto picture.bin
+zx0ride --method zx0 --level qp small-file.bin
 ~~~
 
 Для ZX02 по умолчанию используется быстрый профиль:

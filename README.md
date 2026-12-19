@@ -36,6 +36,17 @@ zx0ride --method zx02 --level slow picture.bin
 
 Use `--output FILE` for an explicit destination and `--force` to replace an existing file. Compression appends `.zx0` or `.zx02` by default. ZX0 alone accepts `--threads auto`, `--threads all`, or a count from 1 to 64.
 
+Directory examples:
+
+~~~bash
+./build/zx0ride assets
+./build/zx0ride --method zx02 --output packed assets
+~~~
+
+For a file input, `--output PATH` selects the output file. For a directory input, it selects the output root directory. Without an explicit output, a directory named `INPUT.zx0` or `INPUT.zx02` is created. Each regular file is compressed separately, its relative directory structure is preserved, and `.zx0` or `.zx02` is appended to its filename. Empty directories are preserved; symbolic links are skipped. This is not an archive/container format. `--force` replaces existing output files. `-q` / `--quiet` suppresses successful compression messages, skip notices, and the directory summary; errors are still written to standard error. ZX0 `fast`, `balanced`, and `slow` accept `--threads auto`, `--threads all`, or a count from 1 to 64. The `qp` profile emits a standard ZX0 v2 stream, does not accept `--threads`, and always runs single-threaded. QP input is checked against its 65,280-byte limit before the input buffer is allocated. Larger files are rejected with an error; they are never truncated.
+
+When compressing a directory, files are processed independently. Existing output files are skipped by default; use `--force` to replace them. An individual failure is reported and does not stop the remaining files. The process returns a non-zero exit code if any file fails. Input files must be non-empty and no larger than `INT32_MAX` bytes for the regular profiles. The QP profile has the stricter 65,280-byte maximum.
+
 ## Benchmarks
 
 - [ZX0 benchmark results](benchmarks-zx0.md)

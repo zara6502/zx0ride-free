@@ -54,4 +54,14 @@
 | zx0ride **balanced** (D280, 1 thread) | 509,344 | 49.465% | 1.533 | x766.5 |
 | zx0ride **fast** (D140, 1 thread) | 509,525 | 49.447% | 1.884 | x942.0 |
 
+## Mixed retro corpus (64K)
+
+78 files; 2,179,494 input bytes. Due to the Quick Packer profile's **65,280-byte per-file input limit**, this was assembled as a mixed retro corpus of small files rather than using the unrestricted Retro corpus. All files fit within the limit, and every encoder validated all 78 files.
+
+| Encoder / profile | Output (bytes) | Reduction | Encode rate (MiB/s) | Boost |
+|---|---:|---:|---:|---:|
+| ZX0 Original Quick 2.2 (-q) | 969,280 | 55.527% | 0.032 | x1.0 |
+| zx0ride **qp** (Quick Packer; single-threaded) | 973,969 | 55.312% | 14.023 | x438.2 |
+| ZX0 Zara HASH3 D140 + cross-class and existing-offset Last reuse | 962,617 | 55.833% | 1.544 | x48.3 |
+
 **Boost** is the encode-rate multiple relative to ZX0 Original 2.2 (`Encode rate / original Encode rate`). It is calculated from the rounded rates displayed in the tables.

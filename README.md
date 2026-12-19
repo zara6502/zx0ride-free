@@ -2,7 +2,7 @@
 
 # zx0ride
 
-**zx0ride** is a compression-only command-line tool for two independent formats: forward [**ZX0 v2**](https://github.com/einar-saukas/ZX0) and [**ZX02**](https://github.com/dmsc/zx02).
+**zx0ride** is a compression-only command-line tool for two independent formats: forward [**ZX0 v2**](https://github.com/einar-saukas/ZX0) , [**ZX02**](https://github.com/dmsc/zx02) and [**QP**](https://github.com/spectreob/quick-packer).
 
 ## Formats and levels
 
@@ -11,6 +11,7 @@
 | ZX0 | fast | 140 | |
 | ZX0 | balanced | 280 | yes |
 | ZX0 | slow | 2,240 | |
+| ZX0 | qp | Quick Packer; 1вЂ“65,280 input bytes; single-threaded | |
 | ZX02 | fast | 1,024 | yes |
 | ZX02 | slow | 2,176 | |
 

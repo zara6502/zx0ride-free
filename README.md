@@ -47,6 +47,26 @@ For a file input, `--output PATH` selects the output file. For a directory input
 
 When compressing a directory, files are processed independently. Existing output files are skipped by default; use `--force` to replace them. An individual failure is reported and does not stop the remaining files. The process returns a non-zero exit code if any file fails. Input files must be non-empty and no larger than `INT32_MAX` bytes for the regular profiles. The QP profile has the stricter 65,280-byte maximum.
 
+## Incremental directory compression
+
+Incremental caching is optional and is enabled with `--incremental`:
+
+~~~bash
+./build/zx0ride --incremental assets
+./build/zx0ride --incremental --force assets
+./build/zx0ride --incremental --cache-file D:/cache/assets.zx0cache --output packed assets
+~~~
+
+By default, the cache is stored as `.zx0ride-cache` in the output directory. Use `--cache-file PATH` to store it elsewhere; this option requires `--incremental`. Incremental mode is available only for directory input.
+
+The cache stores SHA-256 hashes of both source files and compressed outputs, along with the relative file path and compression configuration. A file is skipped only when its source hash, output hash, and cache configuration all match. Changed sources, missing or modified outputs, and changes to the zx0ride version, method, level, or thread setting cause recompression.
+
+A valid cache hit is skipped even when `--force` is specified. `--force` still replaces existing output files that are not tracked by the cache. When a previously tracked file needs recompression, its old output is replaced automatically. Entries for removed source files are removed from the cache, but their compressed outputs are left untouched.
+
+The cache is written to a temporary file and then atomically replaced. Without `--incremental`, directory processing behaves as before and no cache is read or written.
+
+During incremental processing, `Cache hit` messages are printed as files are checked. Successfully recompressed files are collected and shown together in a final `Compressed:` section immediately before the summary, so they remain easy to identify. Use `--quiet-cache` to suppress only cache-hit messages while keeping the recompression list and final statistics. `-q` / `--quiet` still suppresses all non-error output.
+
 ## Benchmarks
 
 - [ZX0 benchmark results](benchmarks-zx0.md)
